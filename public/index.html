@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Current Text Suggestion</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="simple-user-page">
+  <main class="simple-user-wrap">
+    <section class="simple-card" id="current">
+      <div class="simple-head">
+        <div class="quote-icon">“</div>
+        <h1>Current Text Suggestion</h1>
+        <span class="pill ready-dot" id="readyPill">Ready</span>
+      </div>
+
+      <textarea id="txt" class="simple-textarea" readonly></textarea>
+
+      <div class="simple-link-box">
+        <div class="link-icon">🔗</div>
+        <div>
+          <b>Current Link</b>
+          <a id="openTextLink" href="#" target="_blank" rel="noopener">Loading...</a>
+        </div>
+      </div>
+
+      <div class="simple-actions">
+        <button class="btn copy" id="copy">▣ Copy Text</button>
+        <a class="btn blue" id="open" href="#" target="_blank" rel="noopener">Open Link ↗</a>
+        <button class="btn ghost" id="next">Skip / Next ⏭</button>
+        <button class="btn green" id="done">Mark Done + Load Next ✓</button>
+      </div>
+
+      <div class="simple-refresh-note">↻ <span id="updatedLabel">Loading...</span></div>
+      <div class="current hidden-current" id="linkLabel"></div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

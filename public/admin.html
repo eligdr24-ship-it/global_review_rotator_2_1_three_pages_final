@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="logoOnly" href="/" aria-label="Dashboard"><span></span><i></i><b></b></a>
+      <div class="side-section">Overview</div>
+      <a class="side-link active" href="/admin"><span>▣</span>Dashboard</a>
+      <a class="side-link" href="#analytics"><span>◌</span>Analytics</a>
+      <div class="side-section">Manage</div>
+      <a class="side-link" href="#upload"><span>☁</span>Excel Upload</a>
+      <a class="side-link" href="#history"><span>🔎</span>Search & Filter</a>
+      <a class="side-link" href="#history"><span>✓</span>Completed</a>
+      <div class="side-section">Settings</div>
+      <a class="side-link" href="/"><span>↗</span>User Page</a>
+      <div class="side-spacer"></div>
+      <div class="side-user"><span>AD</span><em>Admin</em></div>
+    </aside>
+
+    <main class="page">
+      <header class="page-top">
+        <button class="mobile-menu">☰</button>
+        <div><h1>Admin Dashboard</h1><p class="sub">Analytics, Excel upload, completed items, and export.</p></div>
+        <div class="top-tools">
+          <select class="select" id="rangeDays"><option value="7">7D</option><option value="30">30D</option><option value="90">90D</option><option value="365" selected>1Y</option></select>
+          <a class="btn ghost smallBtn" href="/">User Page</a>
+        </div>
+      </header>
+
+      <div class="panel login-panel" id="login">
+        <h3>Admin Password</h3>
+        <input class="input" id="pass" type="password" placeholder="Enter password">
+        <button class="btn blue full" id="loginBtn">Login</button>
+        <p class="small">Set password in Render environment variable: <b>ADMIN_PASSWORD</b></p>
+      </div>
+
+      <div class="hidden" id="panel">
+        <section class="dashboard-grid" id="analytics">
+          <div class="panel progress-panel">
+            <h3>Overall Progress</h3>
+            <div class="progress-layout">
+              <div class="ring" id="overallRing" style="--p:0"><strong id="overallPct">0%</strong><span>Overall</span></div>
+              <div class="bars">
+                <label>Links <b id="linkProgressText">—</b></label><div class="bar"><span id="linkBar"></span></div>
+                <label>Texts <b id="textProgressText">—</b></label><div class="bar bluebar"><span id="textBar"></span></div>
+                <p class="small positive" id="updated">● Loading...</p>
+              </div>
+            </div>
+          </div>
+          <div class="panel today-panel">
+            <h3>Today's Progress</h3>
+            <div class="mini-ring" id="todayRing" style="--p:0"><strong id="done">—</strong><span>Done Today</span></div>
+            <p class="chip greenChip" id="trendChip">Showing 1 year</p>
+          </div>
+          <div class="stats-quad panel">
+            <div class="mini-stat linkStat"><span>🔗</span><div><b id="links">—</b><em>Total Links</em></div></div>
+            <div class="mini-stat purpleStat"><span>↗</span><div><b id="linksRemaining">—</b><em>Links Remaining</em></div></div>
+            <div class="mini-stat orangeStat"><span>💬</span><div><b id="texts">—</b><em>Total Texts</em></div></div>
+            <div class="mini-stat pinkStat"><span>▣</span><div><b id="remain">—</b><em>Texts Remaining</em></div></div>
+          </div>
+        </section>
+
+        <section class="two-col">
+          <div class="panel" id="upload">
+            <div class="card-head"><h3>☁ Upload / Replace Data (Excel)</h3><span class="lock">⌘</span></div>
+            <div class="drop-zone"><strong>Choose Excel File</strong><input class="input" id="file" type="file" accept=".xlsx,.xls,.csv"><p class="small">Sheets: <b>Links</b> and <b>Texts</b>, column A.</p></div>
+            <div class="button-row">
+              <button class="btn blue" id="uploadBtn">Upload / Replace</button>
+              <button class="btn copy" id="downloadExcel">Download Excel Report</button>
+            </div>
+            <div class="button-row compact">
+              <button class="btn ghost" id="undo">Undo Last Done</button>
+              <button class="btn ghost" id="resetToday">Reset Today</button>
+              <button class="btn red" id="resetAll">Reset All</button>
+            </div>
+          </div>
+
+          <div class="panel timeline-panel">
+            <div class="card-head"><h3>Recent Activity</h3><a href="#history">View all</a></div>
+            <div id="activityList" class="activity-list"><p class="small">No submissions yet.</p></div>
+          </div>
+        </section>
+
+        <section class="two-col large-left">
+          <div class="panel chart-panel">
+            <div class="card-head"><h3>Daily Progress</h3><select class="select" id="metricSelect"><option>Done Count</option></select></div>
+            <svg id="dailyChart" class="line-chart" viewBox="0 0 700 260" preserveAspectRatio="none"></svg>
+          </div>
+
+          <div class="panel" id="history">
+            <div class="card-head"><h3>Completed Links & Texts</h3><span class="small">Up to 1 year back</span></div>
+            <div class="filter-row"><input class="input" id="searchBox" placeholder="Search links or text..."><button class="btn ghost smallBtn" id="filterBtn">Filter</button></div>
+            <div class="table-wrap"><table class="table"><thead><tr><th>Time</th><th>Day</th><th>Link</th><th>Text</th></tr></thead><tbody id="historyRows"><tr><td colspan="4">No submissions yet.</td></tr></tbody></table></div>
+            <p class="small" id="resultCount"></p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="/admin.js"></script>
+</body>
+</html>

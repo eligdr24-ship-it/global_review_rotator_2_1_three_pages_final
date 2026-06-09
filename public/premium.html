@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Premium User Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell premium-shell">
+    <aside class="sidebar">
+      <a class="logoOnly" href="/premium" aria-label="Premium Dashboard"><span></span><i></i><b></b></a>
+      <div class="side-section">Overview</div>
+      <a class="side-link active" href="/premium"><span>▣</span>Dashboard</a>
+      <a class="side-link" href="#statistics"><span>◌</span>Statistics</a>
+      <a class="side-link" href="#activity"><span>◴</span>Activity</a>
+      <a class="side-link" href="#history"><span>🔎</span>History</a>
+      <div class="side-section">Pages</div>
+      <a class="side-link" href="/"><span>✦</span>Simple User</a>
+      <a class="side-link" href="/admin"><span>☁</span>Admin</a>
+      <div class="side-spacer"></div>
+      <button class="side-user" id="theme"><span>PU</span><em>Dark / Light</em></button>
+    </aside>
+
+    <main class="page premium-page">
+      <header class="page-top">
+        <button class="mobile-menu">☰</button>
+        <div class="mobile-brand"><a class="brand-logo" href="/premium"><span></span><i></i><b></b></a></div>
+        <div><h1>User Dashboard</h1><p class="sub">Premium statistics and current item workspace.</p></div>
+        <div class="top-tools"><button class="btn ghost smallBtn desktop-theme" id="theme2">Dark / Light</button><a class="admin-link" href="/admin">Admin Dashboard</a></div>
+      </header>
+
+      <section class="panel current-panel premium-current" id="current">
+        <div class="card-head"><h3>✦ Current Text Suggestion</h3><span class="pill" id="readyPill">Ready</span></div>
+        <textarea id="txt" class="textarea" readonly></textarea>
+        <div class="actions modern-actions">
+          <button class="btn copy" id="copy">▣ Copy Text</button>
+          <a class="btn blue" id="open" href="#" target="_blank" rel="noopener">Open Link ↗</a>
+          <button class="btn ghost" id="next">Skip / Next ⏭</button>
+          <button class="btn green" id="done">Mark Done + Load Next ✓</button>
+        </div>
+        <div class="current" id="linkLabel"></div>
+        <p class="small note">ⓘ Links and text are removed from the active pool only after you click “Mark Done + Load Next”.</p>
+      </section>
+
+      <section class="dashboard-grid user-grid premium-stats" id="statistics">
+        <div class="panel progress-panel">
+          <h3>Overall Progress</h3>
+          <div class="progress-layout">
+            <div class="ring" id="overallRing" style="--p:0"><strong id="overallPct">0%</strong><span>Overall</span></div>
+            <div class="bars">
+              <label>Links <b id="linkProgressText">—</b></label><div class="bar"><span id="linkBar"></span></div>
+              <label>Texts <b id="textProgressText">—</b></label><div class="bar bluebar"><span id="textBar"></span></div>
+              <p class="small positive" id="updatedLabel">● Loading...</p>
+            </div>
+          </div>
+        </div>
+        <div class="panel today-panel">
+          <h3>Today's Progress</h3>
+          <div class="mini-ring" id="todayRing" style="--p:0"><strong id="doneToday">—</strong><span>Done Today</span></div>
+          <p class="chip greenChip" id="trendChip">Live counter</p>
+        </div>
+        <div class="stats-quad panel compact-stats">
+          <div class="mini-stat linkStat"><span>🔗</span><div><b id="totalLinks">—</b><em>Total Links</em></div></div>
+          <div class="mini-stat purpleStat"><span>↗</span><div><b id="linksRemaining">—</b><em>Links Remaining</em></div></div>
+          <div class="mini-stat orangeStat"><span>💬</span><div><b id="totalTexts">—</b><em>Total Texts</em></div></div>
+          <div class="mini-stat pinkStat"><span>▣</span><div><b id="textsRemaining">—</b><em>Texts Remaining</em></div></div>
+        </div>
+      </section>
+
+      <section class="two-col premium-lower">
+        <div class="panel" id="activity">
+          <div class="card-head"><h3>Recent Activity</h3><a href="#history">View all</a></div>
+          <div id="activityList" class="activity-list"><p class="small">Loading...</p></div>
+        </div>
+        <div class="panel" id="history">
+          <div class="card-head"><h3>History</h3><select class="select" id="rangeDays"><option value="7">7D</option><option value="30">30D</option><option value="90">90D</option><option value="365" selected>1Y</option></select></div>
+          <div class="search-row"><input id="searchBox" class="input" placeholder="Search links or text..."><button class="btn ghost smallBtn" id="filterBtn">Filter</button></div>
+          <div class="history-metrics"><div><span>Total Done</span><b id="totalDoneMetric">—</b></div><div><span>Avg / Day</span><b id="avgDayMetric">—</b></div></div>
+          <div class="table-wrap premium-history"><table class="table"><thead><tr><th>Time</th><th>Day</th><th>Link</th><th>Text</th></tr></thead><tbody id="historyRows"><tr><td colspan="4">Loading...</td></tr></tbody></table></div>
+          <p class="small" id="resultCount">Loading...</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav premium-nav">
+      <a class="active" href="/premium">⌂<span>Home</span></a>
+      <a href="#statistics">▥<span>Statistics</span></a>
+      <button class="plus refresh" id="refreshBtn">↻<span>Refresh</span></button>
+      <a href="#activity">◴<span>Activity</span></a>
+      <a href="#history">•••<span>More</span></a>
+    </nav>
+  </div>
+  <script src="/premium.js"></script>
+</body>
+</html>
